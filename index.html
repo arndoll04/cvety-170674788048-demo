@@ -42,13 +42,13 @@ a { color: inherit; }
 @keyframes flap { 0% { transform: rotateX(0); } 50% { transform: rotateX(88deg); } 100% { transform: rotateX(0); } }
 .lead { background: var(--v-accent); color: var(--v-accent-ink); padding: clamp(20px, 3.4vh, 38px) var(--gut); display: grid; grid-template-columns: minmax(0, 1.4fr) auto; gap: 18px 50px; align-items: center; }
 
-/* неделя: выбирают день, завоз по пятницам */
+/* неделя: выбирают день, сегодняшний выделен */
 .week { background: var(--v-canvas); padding: clamp(60px, 7.5vw, 120px) var(--gut); }
 .week .top { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 18px 60px; align-items: end; margin-bottom: clamp(28px, 3.6vw, 54px); }
 .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border: 2px solid var(--v-ink); border-radius: 8px; overflow: hidden; }
 .days button { font: inherit; color: inherit; background: none; border: 0; border-left: 2px solid var(--v-ink); padding: 18px 14px 16px; min-height: clamp(150px, 15vw, 220px); display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; text-align: left; cursor: pointer; }
 .days button:first-child { border-left: 0; } .days b { font: 700 clamp(2.6rem, 5vw, 5rem)/.85 var(--v-font-display); } .days small { font-size: 1rem; line-height: 1.25; min-height: 2.5em; }
-.days .fri { background: var(--v-accent); } .days button:hover { background: var(--v-surface); } .days [aria-pressed=true] { background: var(--v-ink); color: #fff; } .days :focus-visible { outline-offset: -6px; }
+.days .now { background: var(--v-accent); } .days button:hover { background: var(--v-surface); } .days [aria-pressed=true] { background: var(--v-ink); color: #fff; } .days :focus-visible { outline-offset: -6px; }
 .answer { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 18px 34px; align-items: center; justify-content: space-between; } .answer p { font-size: 1.2rem; max-width: 34em; }
 
 .shelf { padding: clamp(60px, 7.5vw, 120px) 0 0; }
@@ -70,7 +70,7 @@ footer { padding: 24px var(--gut); }
 
 @media (max-width: 860px) {
   .hero { min-height: 92svh; } .hero > img { object-position: 50% 80%; }
-  .board { width: calc(100% - 24px); --t: calc((100vw - 24px - 28px - 45px) / 16); margin-top: 26px; gap: 12px; } .line-b { grid-template-columns: 1fr; gap: 4px; }
+  .board { width: calc(100% - 24px); --t: calc((100vw - 24px - 28px - 45px) / 16); margin-top: 26px; gap: 12px; } .line-b { grid-template-columns: minmax(0, 1fr); gap: 4px; } .flaps { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); } .flaps i { width: auto; }
   .lead, .week .top, .shelf .cap, .own .pair, .own .pair + .pair, .own .rest, .come { grid-template-columns: minmax(0, 1fr); }
   .lead .btn { flex: 1 1 auto; }
   .days { grid-template-columns: 1fr; } .days button { min-height: 58px; flex-direction: row; align-items: center; justify-content: flex-start; gap: 16px; padding: 8px 16px; border-left: 0; border-top: 2px solid var(--v-ink); } .days button:first-child { border-top: 0; } .days b { font-size: 2.3rem; width: 1.3em; } .days small { min-height: 0; }
@@ -87,7 +87,7 @@ footer { padding: 24px var(--gut); }
   <img src="assets/hero.webp" alt="Холодная комната павильона: ряды бордовых и розовых роз, полки с готовыми букетами" width="1500" height="2000">
   <div class="board" aria-label="Табло павильона">
     <div class="line-b"><span>Павильон 31</span><div class="flaps" data-f="now" role="img" aria-label="Ежедневно с 7 до 21"></div></div>
-    <div class="line-b"><span>Завоз цветов</span><div class="flaps" data-f="car" role="img" aria-label="По пятницам"></div></div>
+    <div class="line-b"><span>Готовые букеты</span><div class="flaps" data-f="car" role="img" aria-label="На полках"></div></div>
     <div class="line-b"><span>МЦД Люберцы</span><div class="flaps" data-f="far" role="img" aria-label="48 метров"></div></div>
   </div>
   <div class="lead"><h1>Букеты в&nbsp;48&nbsp;метрах от&nbsp;станции Люберцы</h1><div class="acts"><a class="btn" data-wa href="https://wa.me/79955058323" target="_blank" rel="noopener">Написать в WhatsApp</a><a class="btn line" href="tel:+79955058323">Позвонить</a></div></div>
@@ -95,7 +95,7 @@ footer { padding: 24px var(--gut); }
 
 <main>
   <section class="week">
-    <div class="top"><h2>На какой день нужен букет?</h2><p>«Завоз по пятницам», – пишет покупатель Александр Горбачев. Выберите день, и сообщение флористу соберётся само.</p></div>
+    <div class="top"><h2>На какой день нужен букет?</h2><p>Выберите день, и сообщение флористу соберётся само.</p></div>
     <div class="days" data-days></div>
     <div class="answer"><p data-ans aria-live="polite">Нажмите на день.</p><a class="btn" data-wa href="https://wa.me/79955058323" target="_blank" rel="noopener">Отправить флористу</a></div>
   </section>
@@ -115,7 +115,7 @@ footer { padding: 24px var(--gut); }
 
   <section class="own">
     <h2>Эти букеты сняли сами покупатели</h2>
-    <figure class="pair"><img src="assets/ot-aleksandra.webp" alt="Букет из белых, лиловых и кремовых хризантем с зелёной сантини" loading="lazy" width="900" height="1200"><div><blockquote>«Собрали букет, я вполне доволен.Завоз по пятницам.»</blockquote><figcaption>Александр Горбачев, 29 августа 2026</figcaption></div></figure>
+    <figure class="pair"><img src="assets/ot-aleksandra.webp" alt="Букет из белых, лиловых и кремовых хризантем с зелёной сантини" loading="lazy" width="900" height="1200"><div><blockquote>«Собрали букет, я вполне доволен.»</blockquote><figcaption>Александр Горбачев, 29 августа 2026</figcaption></div></figure>
     <figure class="pair"><img src="assets/ot-olega.webp" alt="Букет с коралловыми розами и альстромерией в вазе дома у покупателя" loading="lazy" width="540" height="1200"><div><blockquote>«Огромное спасибо флористам помогли определиться с выбором. Большой выбор свежих цветов. Помогли сделать букет по заявленной стоимости, 4-ый день цветы стоят как с магазина.»</blockquote><figcaption>Олег Родионов, 21 июня 2024</figcaption></div></figure>
     <div class="rest">
       <figure><blockquote>«Классный магазин, добрые продавцы, приемлемые цены, и всегда свежий ассортимент»</blockquote><figcaption>Ибрагим Магомедов, 6 марта 2026</figcaption></figure>
@@ -146,15 +146,15 @@ footer { padding: 24px var(--gut); }
       var n = 3 + i % 4; (function go() { e.classList.remove('f'); void e.offsetWidth; e.classList.add('f'); e.textContent = n ? ABC[Math.floor(Math.random() * ABC.length)] : c; if (n--) setTimeout(go, 150 + i * 6); })();
     })(i);
   }
-  flaps('now', h >= 7 && h < 21 ? 'ОТКРЫТО ДО 21:00' : 'ОТКРОЕМ В 07:00'); flaps('car', 'ПО ПЯТНИЦАМ'); flaps('far', '48 МЕТРОВ');
+  flaps('now', h >= 7 && h < 21 ? 'ОТКРЫТО ДО 21:00' : 'ОТКРОЕМ В 07:00'); flaps('car', 'НА ПОЛКАХ'); flaps('far', '48 МЕТРОВ');
 
   function wa(t) { document.querySelectorAll('[data-wa]').forEach(function (a) { a.href = 'https://wa.me/79955058323?text=' + encodeURIComponent(t); }); }
   wa('Здравствуйте! Нужен букет. Что есть сейчас?');
   var N = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'], K = ['воскресенью', 'понедельнику', 'вторнику', 'среде', 'четвергу', 'пятнице', 'субботе'], M = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'], box = $('[data-days]');
   for (var i = 0; i < 7; i++) (function (i) {
     var d = new Date(msk.getTime() + i * DAY), w = d.getUTCDay(), date = d.getUTCDate() + ' ' + M[d.getUTCMonth()], b = document.createElement('button');
-    b.type = 'button'; b.setAttribute('aria-pressed', 'false'); if (w === 5) b.className = 'fri';
-    b.innerHTML = '<b>' + d.getUTCDate() + '</b><small>' + (i === 0 ? 'сегодня, ' : i === 1 ? 'завтра, ' : '') + N[w] + (w === 5 ? ', день завоза' : '') + '</small>';
+    b.type = 'button'; b.setAttribute('aria-pressed', 'false'); if (i === 0) b.className = 'now';
+    b.innerHTML = '<b>' + d.getUTCDate() + '</b><small>' + (i === 0 ? 'сегодня, ' : i === 1 ? 'завтра, ' : '') + N[w] + '</small>';
     b.onclick = function () {
       box.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
       var t = 'Здравствуйте! Нужен букет ' + (w === 2 ? 'ко ' : 'к ') + K[w] + ', ' + date + '. Что посоветуете?';
