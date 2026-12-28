@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Цветы на Волковской, павильон 31 – у станции Люберцы</title>
+<meta name="description" content="Цветочный павильон у станции Люберцы, Волковская улица, вл2А/3, павильон 31: готовые букеты, розы, сборка под вашу сумму. Ежедневно с 7:00 до 21:00.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Цветы на Волковской, у станции Люберцы">
+<meta property="og:image" content="assets/hero.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2334153d'/%3E%3Crect x='5' y='8' width='10' height='16' rx='2' fill='%23f58a1f'/%3E%3Crect x='17' y='8' width='10' height='16' rx='2' fill='%23f58a1f'/%3E%3Cpath d='M5 16h22' stroke='%2334153d' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@500..800&family=Literata:opsz,wght@7..72,400..700&display=swap">
+<style>
+:root { --v-canvas: #d8ccee; --v-surface: #f9f7fd; --v-ink: #34153d; --v-ink-soft: #5b3f66; --v-accent: #f58a1f; --v-accent-ink: #34153d; --v-font-display: "Alumni Sans", "Arial Narrow", sans-serif; --v-font-text: "Literata", Georgia, serif; --gut: clamp(18px, 4.4vw, 72px); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--v-surface); color: var(--v-ink); font: 400 1.08rem/1.6 var(--v-font-text); }
+img { display: block; width: 100%; height: auto; object-fit: cover; }
+h1, h2, p, figure, blockquote, dl, dd { margin: 0; }
+h1, h2 { font-family: var(--v-font-display); font-weight: 700; line-height: .95; text-wrap: balance; }
+h1 { font-size: clamp(2.7rem, 5.2vw, 5.6rem); }
+h2 { font-size: clamp(2.6rem, 5vw, 5.2rem); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--v-ink); outline-offset: 3px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 10px 26px; border: 0; border-radius: 6px; background: var(--v-ink); color: var(--v-surface); font: 700 1.5rem/1 var(--v-font-display); text-decoration: none; text-align: center; }
+.btn.line { background: none; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+.acts { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* первый экран: вокзальное табло висит в холодной комнате с букетами */
+.hero { min-height: 100svh; display: grid; grid-template-rows: 1fr auto; position: relative; isolation: isolate; }
+.hero > img { position: absolute; inset: 0; height: 100%; z-index: -1; object-position: 50% 62%; }
+.board { justify-self: center; align-self: start; margin-top: clamp(40px, 9vh, 92px); background: var(--v-ink); color: #fff; padding: clamp(14px, 1.8vw, 28px) clamp(14px, 2.2vw, 34px); border-radius: 8px; position: relative; display: grid; gap: clamp(8px, 1vw, 14px); --t: clamp(18px, 3.35vw, 50px); }
+.board::before, .board::after { content: ""; position: absolute; bottom: 100%; width: 8px; height: 100vh; background: var(--v-ink); } .board::before { left: 14%; } .board::after { right: 14%; }
+.hero { overflow: clip; }
+.line-b { display: grid; grid-template-columns: 8.4em auto; align-items: center; gap: 18px; font-size: clamp(1rem, 1.35vw, 1.3rem); }
+.flaps { display: flex; gap: 3px; }
+.flaps i { width: var(--t); height: calc(var(--t) * 1.42); border-radius: 4px; font: 700 calc(var(--t) * 1.22)/calc(var(--t) * 1.42) var(--v-font-display); font-style: normal; text-align: center; color: #ffd9ae; background: linear-gradient(#573366 0 49%, #26102d 49% 51%, #4a2a58 51%); }
+.flaps i.f { animation: flap .32s ease-in; }
+@keyframes flap { 0% { transform: rotateX(0); } 50% { transform: rotateX(88deg); } 100% { transform: rotateX(0); } }
+.lead { background: var(--v-accent); color: var(--v-accent-ink); padding: clamp(20px, 3.4vh, 38px) var(--gut); display: grid; grid-template-columns: minmax(0, 1.4fr) auto; gap: 18px 50px; align-items: center; }
+
+/* неделя: выбирают день, завоз по пятницам */
+.week { background: var(--v-canvas); padding: clamp(60px, 7.5vw, 120px) var(--gut); }
+.week .top { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 18px 60px; align-items: end; margin-bottom: clamp(28px, 3.6vw, 54px); }
+.days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border: 2px solid var(--v-ink); border-radius: 8px; overflow: hidden; }
+.days button { font: inherit; color: inherit; background: none; border: 0; border-left: 2px solid var(--v-ink); padding: 18px 14px 16px; min-height: clamp(150px, 15vw, 220px); display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; text-align: left; cursor: pointer; }
+.days button:first-child { border-left: 0; } .days b { font: 700 clamp(2.6rem, 5vw, 5rem)/.85 var(--v-font-display); } .days small { font-size: 1rem; line-height: 1.25; min-height: 2.5em; }
+.days .fri { background: var(--v-accent); } .days button:hover { background: var(--v-surface); } .days [aria-pressed=true] { background: var(--v-ink); color: #fff; } .days :focus-visible { outline-offset: -6px; }
+.answer { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 18px 34px; align-items: center; justify-content: space-between; } .answer p { font-size: 1.2rem; max-width: 34em; }
+
+.shelf { padding: clamp(60px, 7.5vw, 120px) 0 0; }
+.shelf .cap { padding: 0 var(--gut) clamp(28px, 3.6vw, 54px); display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 18px 60px; align-items: end; }
+.shelf .p { display: grid; grid-template-columns: 1fr 1fr 1fr; border-bottom: 16px solid var(--v-canvas); } .shelf .p + .p { grid-template-columns: 1.65fr 1fr; }
+.shelf .p img { height: clamp(380px, 44vw, 720px); } .shelf .p + .p img { height: clamp(340px, 38vw, 620px); }
+
+.own { padding: clamp(60px, 7.5vw, 120px) var(--gut); display: grid; gap: clamp(36px, 5vw, 80px); }
+.own .pair { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); gap: clamp(20px, 4.5vw, 72px); align-items: center; } .own .pair + .pair { grid-template-columns: minmax(0, 1fr) minmax(0, .62fr); }
+.own .pair + .pair img { order: 2; aspect-ratio: 3 / 4; object-position: 50% 48%; } .own .pair img { border-radius: 8px; aspect-ratio: 1; }
+.own blockquote { font-size: clamp(1.3rem, 2vw, 1.9rem); line-height: 1.42; } .own figcaption { margin-top: 14px; font-weight: 650; }
+.own .rest { display: grid; grid-template-columns: 1fr 1fr; gap: 26px clamp(24px, 5vw, 80px); } .own .rest blockquote { font-size: 1.12rem; line-height: 1.6; }
+
+.come { background: var(--v-ink); color: #fff; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+.come > div { padding: clamp(48px, 6vw, 96px) clamp(24px, 4vw, 64px) clamp(48px, 6vw, 96px) var(--gut); display: grid; gap: 26px; align-content: center; } .come img { height: 100%; min-height: 440px; object-position: 45% 50%; }
+.come dl { display: grid; gap: 14px; } .come dd { font-weight: 650; font-size: 1.16rem; } .come .btn { background: var(--v-accent); color: var(--v-accent-ink); } .come .btn.line { background: none; color: #fff; } .come :focus-visible { outline-color: #fff; }
+footer { padding: 24px var(--gut); }
+.dock { display: none; }
+
+@media (max-width: 860px) {
+  .hero { min-height: 92svh; } .hero > img { object-position: 50% 80%; }
+  .board { width: calc(100% - 24px); --t: calc((100vw - 24px - 28px - 45px) / 16); margin-top: 26px; gap: 12px; } .line-b { grid-template-columns: 1fr; gap: 4px; }
+  .lead, .week .top, .shelf .cap, .own .pair, .own .pair + .pair, .own .rest, .come { grid-template-columns: minmax(0, 1fr); }
+  .lead .btn { flex: 1 1 auto; }
+  .days { grid-template-columns: 1fr; } .days button { min-height: 58px; flex-direction: row; align-items: center; justify-content: flex-start; gap: 16px; padding: 8px 16px; border-left: 0; border-top: 2px solid var(--v-ink); } .days button:first-child { border-top: 0; } .days b { font-size: 2.3rem; width: 1.3em; } .days small { min-height: 0; }
+  .shelf .p { grid-template-columns: 1fr 1fr; } .shelf .p img { height: 68vw; } .shelf .p img:first-child { grid-column: 1 / -1; height: 110vw; } .shelf .p + .p { grid-template-columns: 1fr; } .shelf .p + .p img { height: 96vw; }
+  .own .pair + .pair img { order: 0; } .come img { min-height: 0; height: 74vw; order: -1; }
+  footer { padding-bottom: 96px; }
+  .dock { position: fixed; z-index: 5; inset: auto 0 0; display: grid; padding: 9px 12px calc(9px + env(safe-area-inset-bottom)); background: var(--v-surface); border-top: 2px solid var(--v-ink); } .dock .btn { min-height: 52px; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <img src="assets/hero.webp" alt="Холодная комната павильона: ряды бордовых и розовых роз, полки с готовыми букетами" width="1500" height="2000">
+  <div class="board" aria-label="Табло павильона">
+    <div class="line-b"><span>Павильон 31</span><div class="flaps" data-f="now" role="img" aria-label="Ежедневно с 7 до 21"></div></div>
+    <div class="line-b"><span>Завоз цветов</span><div class="flaps" data-f="car" role="img" aria-label="По пятницам"></div></div>
+    <div class="line-b"><span>МЦД Люберцы</span><div class="flaps" data-f="far" role="img" aria-label="48 метров"></div></div>
+  </div>
+  <div class="lead"><h1>Букеты в&nbsp;48&nbsp;метрах от&nbsp;станции Люберцы</h1><div class="acts"><a class="btn" data-wa href="https://wa.me/79955058323" target="_blank" rel="noopener">Написать в WhatsApp</a><a class="btn line" href="tel:+79955058323">Позвонить</a></div></div>
+</header>
+
+<main>
+  <section class="week">
+    <div class="top"><h2>На какой день нужен букет?</h2><p>«Завоз по пятницам», – пишет покупатель Александр Горбачев. Выберите день, и сообщение флористу соберётся само.</p></div>
+    <div class="days" data-days></div>
+    <div class="answer"><p data-ans aria-live="polite">Нажмите на день.</p><a class="btn" data-wa href="https://wa.me/79955058323" target="_blank" rel="noopener">Отправить флористу</a></div>
+  </section>
+
+  <section class="shelf">
+    <div class="cap"><h2>Готовые букеты стоят на&nbsp;полках</h2><p>Можно взять такой по дороге на электричку или попросить собрать свой под нужную сумму.</p></div>
+    <div class="p">
+      <img src="assets/polki.webp" alt="Полки с букетами в фиолетовой, кремовой и розовой бумаге" loading="lazy" width="900" height="1200">
+      <img src="assets/gortenziya.webp" alt="Букет с голубой гортензией и сиреневыми розами в мятной бумаге" loading="lazy" width="900" height="1200">
+      <img src="assets/kustovye.webp" alt="Букет кустовых роз с эвкалиптом в малиновой бумаге" loading="lazy" width="900" height="1200">
+    </div>
+    <div class="p">
+      <img src="assets/rozy.webp" alt="Большая охапка розовых роз в крафтовой бумаге" loading="lazy" width="900" height="1200">
+      <img src="assets/ryad.webp" alt="Длинный ряд букетов вдоль стены холодной комнаты" loading="lazy" width="900" height="1200">
+    </div>
+  </section>
+
+  <section class="own">
+    <h2>Эти букеты сняли сами покупатели</h2>
+    <figure class="pair"><img src="assets/ot-aleksandra.webp" alt="Букет из белых, лиловых и кремовых хризантем с зелёной сантини" loading="lazy" width="900" height="1200"><div><blockquote>«Собрали букет, я вполне доволен.Завоз по пятницам.»</blockquote><figcaption>Александр Горбачев, 29 августа 2026</figcaption></div></figure>
+    <figure class="pair"><img src="assets/ot-olega.webp" alt="Букет с коралловыми розами и альстромерией в вазе дома у покупателя" loading="lazy" width="540" height="1200"><div><blockquote>«Огромное спасибо флористам помогли определиться с выбором. Большой выбор свежих цветов. Помогли сделать букет по заявленной стоимости, 4-ый день цветы стоят как с магазина.»</blockquote><figcaption>Олег Родионов, 21 июня 2024</figcaption></div></figure>
+    <div class="rest">
+      <figure><blockquote>«Классный магазин, добрые продавцы, приемлемые цены, и всегда свежий ассортимент»</blockquote><figcaption>Ибрагим Магомедов, 6 марта 2026</figcaption></figure>
+      <figure><blockquote>«Прелестный магазин. Цветы свежайшие, будто только срезали! При этом цены очень низкие. Мне все очень понравилось!»</blockquote><figcaption>Анастасия, 24 марта 2025</figcaption></figure>
+    </div>
+    <p><a href="https://yandex.ru/maps/org/tsvety/170674788048/reviews/" target="_blank" rel="noopener">Читать отзывы на Яндекс Картах</a></p>
+  </section>
+
+  <section class="come">
+    <div><h2>Угловой павильон с&nbsp;красной вывеской</h2>
+      <dl><div><dt>Адрес</dt><dd>Люберцы, Волковская улица, вл2А/3, павильон 31</dd></div><div><dt>Часы работы</dt><dd>Ежедневно 07:00–21:00</dd></div><div><dt>Телефон</dt><dd><a href="tel:+79955058323">+7 (995) 505-83-23</a></dd></div></dl>
+      <div class="acts"><a class="btn" href="https://yandex.ru/maps/org/tsvety/170674788048/" target="_blank" rel="noopener">Построить маршрут</a><a class="btn line" href="tel:+79955058323">Позвонить</a></div></div>
+    <img src="assets/dom.webp" alt="Угловой светлый павильон с большой красной вывеской «Цветы»" loading="lazy" width="956" height="720">
+  </section>
+</main>
+<footer>Цветы, Люберцы, Волковская улица, вл2А/3, павильон 31</footer>
+<nav class="dock" aria-label="Быстрая связь"><a class="btn" data-wa href="https://wa.me/79955058323" target="_blank" rel="noopener">Написать в WhatsApp</a></nav>
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); }, DAY = 864e5;
+  // время в Люберцах, где бы ни был посетитель (UTC+3)
+  var msk = new Date(Date.now() + 3 * 36e5), h = msk.getUTCHours();
+  var W = 16, ABC = 'АБВГДЕЖИКЛМНОПРСТУЦЧЯ0123456789', still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function flaps(k, t) {
+    var box = $('[data-f=' + k + ']'); box.setAttribute('aria-label', t.toLowerCase()); box.textContent = '';
+    for (var i = 0; i < W; i++) (function (i) {
+      var e = document.createElement('i'), c = t[i] || ''; box.appendChild(e); if (still || !c.trim()) { e.textContent = c; return; }
+      var n = 3 + i % 4; (function go() { e.classList.remove('f'); void e.offsetWidth; e.classList.add('f'); e.textContent = n ? ABC[Math.floor(Math.random() * ABC.length)] : c; if (n--) setTimeout(go, 150 + i * 6); })();
+    })(i);
+  }
+  flaps('now', h >= 7 && h < 21 ? 'ОТКРЫТО ДО 21:00' : 'ОТКРОЕМ В 07:00'); flaps('car', 'ПО ПЯТНИЦАМ'); flaps('far', '48 МЕТРОВ');
+
+  function wa(t) { document.querySelectorAll('[data-wa]').forEach(function (a) { a.href = 'https://wa.me/79955058323?text=' + encodeURIComponent(t); }); }
+  wa('Здравствуйте! Нужен букет. Что есть сейчас?');
+  var N = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'], K = ['воскресенью', 'понедельнику', 'вторнику', 'среде', 'четвергу', 'пятнице', 'субботе'], M = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'], box = $('[data-days]');
+  for (var i = 0; i < 7; i++) (function (i) {
+    var d = new Date(msk.getTime() + i * DAY), w = d.getUTCDay(), date = d.getUTCDate() + ' ' + M[d.getUTCMonth()], b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('aria-pressed', 'false'); if (w === 5) b.className = 'fri';
+    b.innerHTML = '<b>' + d.getUTCDate() + '</b><small>' + (i === 0 ? 'сегодня, ' : i === 1 ? 'завтра, ' : '') + N[w] + (w === 5 ? ', день завоза' : '') + '</small>';
+    b.onclick = function () {
+      box.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      var t = 'Здравствуйте! Нужен букет ' + (w === 2 ? 'ко ' : 'к ') + K[w] + ', ' + date + '. Что посоветуете?';
+      $('[data-ans]').textContent = '«' + t + '»'; wa(t);
+    };
+    box.appendChild(b);
+  })(i);
+})();
+</script>
+</body>
+</html>
